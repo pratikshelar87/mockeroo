@@ -1,0 +1,18 @@
+version: '3.9'
+services:
+  backend:
+    build: ./apps/backend
+    environment:
+      - PORT=4000
+      - DATABASE_URL=file:./dev.db
+      - MOCK_BASE_URL=http://localhost:4000
+    ports:
+      - '4000:4000'
+  frontend:
+    build: ./apps/frontend
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
+    ports:
+      - '3000:3000'
+    depends_on:
+      - backend

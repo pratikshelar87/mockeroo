@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+  mockApis    MockApi[]
+}
+
+model MockApi {
+  id         String          @id @default(uuid())
+  project    Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId  String
+  name       String
+  basePath   String
+  openapiRaw String
+  createdAt  DateTime        @default(now())
+  endpoints  EndpointMock[]
+}
+
+model EndpointMock {
+  id           String   @id @default(uuid())
+  mockApi      MockApi  @relation(fields: [mockApiId], references: [id], onDelete: Cascade)
+  mockApiId    String
+  method       String
+  path         String
+  mode         EndpointMode @default(RANDOM)
+  statusCode   Int?
+  responseBody Json?
+  errorBody    Json?
+  latencyMs    Int      @default(0)
+}
+
+enum EndpointMode {
+  FIXED
+  RANDOM
+  ERROR
+}
