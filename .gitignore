@@ -1,0 +1,7 @@
+node_modules
+.env
+*.db
+apps/backend/dist
+apps/frontend/.next
+apps/frontend/out
+packages/shared/dist
